@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ padding:0;
+ width:650px;
+ height:155px;
+ overflow:hidden;
+ background:transparent!important;
+ font-family:Arial,sans-serif;
+ color:white;
+}
+
+.widget{
+ --accent:#8ce7ff;
+ --glow:#4da9e9;
+ width:650px;
+ height:155px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:17px;
+ overflow:hidden;
+ isolation:isolate;
+ border-radius:17px;
+ border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+ background:linear-gradient(115deg,#101820f5,#202c35f2);
+ box-shadow:0 8px 30px #0008,0 0 18px color-mix(in srgb,var(--accent) 22%,transparent);
+ transition:background .8s,border-color .8s;
+}
+
+.widget:before{
+ content:"";
+ position:absolute;
+ inset:-2px;
+ z-index:-1;
+ pointer-events:none;
+ background:
+  radial-gradient(ellipse at 90% 5%,color-mix(in srgb,var(--glow) 40%,transparent),transparent 55%),
+  radial-gradient(ellipse at 5% 100%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 50%);
+}
+
+.widget:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:17px;
+ pointer-events:none;
+ background:linear-gradient(120deg,transparent 25%,#ffffff0c 48%,transparent 70%);
+ background-size:200% 100%;
+ animation:glassshine 8s linear infinite;
+}
+
+@keyframes glassshine{
+ to{background-position:-200% 0}
+}
+
+.cover-wrap{
+ width:112px;
+ height:112px;
+ flex-shrink:0;
+ position:relative;
+ z-index:2;
+ padding:3px;
+ border-radius:13px;
+ background:linear-gradient(135deg,var(--accent),transparent 65%,var(--accent));
+ box-shadow:0 0 15px color-mix(in srgb,var(--accent) 35%,transparent);
+}
+
+.cover{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ border-radius:10px;
+ background:#17212a;
+}
+
+.cover-wrap:after{
+ content:"";
+ position:absolute;
+ inset:-5px;
+ border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+ border-radius:16px;
+ animation:coverpulse 3s ease-in-out infinite;
+ pointer-events:none;
+}
+
+@keyframes coverpulse{
+ 50%{opacity:.35;transform:scale(1.035)}
+}
+
+.info{
+ flex:1;
+ min-width:0;
+ z-index:3;
+}
+
+.topline{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ margin-bottom:7px;
+}
+
+.status-dot{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#55efaa;
+ box-shadow:0 0 9px #55efaa;
+ animation:statuspulse 1.5s infinite;
+}
+
+@keyframes statuspulse{
+ 50%{opacity:.35}
+}
+
+.status{
+ font-size:9px;
+ color:#ffffff9c;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.song{
+ font-size:22px;
+ font-weight:800;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ letter-spacing:.2px;
+ text-shadow:0 2px 12px #0008;
+}
+
+.artist{
+ font-size:13px;
+ color:#d4dce3;
+ margin-top:5px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.bottom{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin-top:14px;
+}
+
+.time{
+ font-size:10px;
+ color:#c7d1da;
+ font-variant-numeric:tabular-nums;
+}
+
+.bar{
+ height:5px;
+ background:#ffffff24;
+ flex:1;
+ border-radius:8px;
+ overflow:hidden;
+ box-shadow:inset 0 1px 3px #0008;
+}
+
+.progress{
+ height:100%;
+ width:0;
+ border-radius:8px;
+ background:linear-gradient(90deg,var(--accent),#ffffff);
+ box-shadow:0 0 9px var(--accent);
+ transition:width .2s linear;
+}
+
+.visualizer{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ width:38px;
+ height:25px;
+ z-index:3;
+}
+
+.visualizer i{
+ display:block;
+ width:3px;
+ height:7px;
+ border-radius:5px;
+ background:var(--accent);
+ box-shadow:0 0 6px var(--accent);
+ animation:equalize .65s ease-in-out infinite alternate;
+}
+
+.visualizer i:nth-child(2){animation-delay:.15s}
+.visualizer i:nth-child(3){animation-delay:.3s}
+.visualizer i:nth-child(4){animation-delay:.1s}
+.visualizer i:nth-child(5){animation-delay:.4s}
+.visualizer i:nth-child(6){animation-delay:.2s}
+.visualizer i:nth-child(7){animation-delay:.35s}
+
+@keyframes equalize{
+ from{height:4px}
+ to{height:22px}
+}
+
+.right{
+ position:absolute;
+ right:17px;
+ top:12px;
+ z-index:4;
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+
+.season-label{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#ffffffa8;
+ font-weight:bold;
+}
+
+.logo{
+ font-size:23px;
+ color:var(--accent);
+ text-shadow:0 0 12px var(--accent);
+}
+
+.decor{
+ position:absolute;
+ inset:0;
+ z-index:5;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.particle{
+ position:absolute;
+ top:-30px;
+ left:var(--x);
+ font-size:var(--size);
+ opacity:0;
+ animation:fall var(--speed) linear infinite;
+ animation-delay:var(--delay);
+ filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 60%,transparent));
+}
+
+@keyframes fall{
+ 0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+ 12%{opacity:.95}
+ 85%{opacity:.85}
+ 100%{transform:translate3d(var(--drift),190px,0) rotate(360deg);opacity:0}
+}
+
+.winter{
+ --accent:#8ce7ff;
+ --glow:#4da9e9;
+ background:linear-gradient(115deg,#10253df5,#203e59f5);
+}
+
+.spring{
+ --accent:#ff9bc9;
+ --glow:#ff79bd;
+ background:linear-gradient(115deg,#40233bf5,#704b67f5);
+}
+
+.summer{
+ --accent:#ffe17a;
+ --glow:#ffdf72;
+ background:linear-gradient(115deg,#174b62f5,#237d8cf5);
+}
+
+.autumn{
+ --accent:#ffad57;
+ --glow:#ff8a36;
+ background:linear-gradient(115deg,#48291ef5,#75452df5);
+}
+
+</style>
+</head>
+<body>
+
+<div class="widget winter" id="widget">
+
+ <div class="decor" id="decor"></div>
+
+ <div class="cover-wrap">
+  <img class="cover" id="cover" src="" alt="Albüm kapağı">
+ </div>
+
+ <div class="info">
+
+  <div class="topline">
+   <span class="status-dot"></span>
+   <span class="status">NOW PLAYING ON SPOTIFY</span>
+  </div>
+
+  <div class="song" id="song">Spotify bekleniyor...</div>
+  <div class="artist" id="artist">Bağlantı kuruluyor</div>
+
+  <div class="bottom">
+   <span class="time" id="current">0:00</span>
+   <div class="bar">
+    <div class="progress" id="progress"></div>
+   </div>
+   <span class="time" id="total">0:00</span>
+
+   <div class="visualizer">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="right">
+  <span class="season-label" id="season">WINTER ❄</span>
+  <span class="logo">♫</span>
+ </div>
+
+</div>
+
+<script>
+const widget=document.getElementById("widget");
+const decor=document.getElementById("decor");
+
+const seasons={
+ winter:{
+  name:"WINTER ❄",
+  class:"winter",
+  count:85,
+  items:["❄","❅","❆","✻","❄","❅","✧","❄","❆","❅"]
+ },
+ spring:{
+  name:"SPRING 🌸",
+  class:"spring",
+  count:65,
+  items:["🌸","🌷","🌸","✿","🌺","🌸","🌼","🌸","🌷"]
+ },
+ summer:{
+  name:"SUMMER ☀",
+  class:"summer",
+  count:55,
+  items:["☀","🌴","🐚","✦","🌊","☀","✨","🌴","✧"]
+ },
+ autumn:{
+  name:"AUTUMN 🍂",
+  class:"autumn",
+  count:70,
+  items:["🍂","🍁","🍂","🍃","🍁","🍂","🍃","🍁"]
+ }
+};
+
+let currentSeason="winter";
+
+function getSeason(){
+ const month=new Date().getMonth()+1;
+
+ if(month===12||month<=2)return "winter";
+ if(month<=5)return "spring";
+ if(month<=8)return "summer";
+ return "autumn";
+}
+
+function createParticles(count){
+ const s=seasons[currentSeason];
+ decor.innerHTML="";
+
+ for(let i=0;i<count;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.textContent=s.items[Math.floor(Math.random()*s.items.length)];
+
+  p.style.setProperty("--x",Math.random()*100+"%");
+  p.style.setProperty("--size",
+   (currentSeason==="winter"?10+Math.random()*13:14+Math.random()*13)+"px");
+  p.style.setProperty("--speed",
+   (currentSeason==="winter"?3+Math.random()*6:4+Math.random()*7)+"s");
+  p.style.setProperty("--delay",(-Math.random()*12)+"s");
+  p.style.setProperty("--drift",(Math.random()*70-35)+"px");
+
+  decor.appendChild(p);
+ }
+}
+
+function seasonChange(){
+ const key=getSeason();
+
+ if(key===currentSeason && decor.children.length)return;
+
+ currentSeason=key;
+ const s=seasons[key];
+
+ widget.className="widget "+s.class;
+ document.getElementById("season").textContent=s.name;
+
+ createParticles(s.count);
+}
+
+seasonChange();
+
+// Mevsimi gün değişiminde de kontrol et
+setInterval(seasonChange,60000);
+
+function time(ms){
+ const s=Math.floor(ms/1000);
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+
+let lastData=null;
+let lastUpdate=Date.now();
+
+async function update(){
+ try{
+  const r=await fetch("/now-playing");
+  const d=await r.json();
+
+  if(!d.playing||!d.title){
+   document.getElementById("song").textContent="Şu anda müzik çalmıyor";
+   document.getElementById("artist").textContent="Spotify";
+   lastData=null;
+   return;
+  }
+
+  document.getElementById("song").textContent=d.title;
+  document.getElementById("artist").textContent=d.artist;
+  document.getElementById("cover").src=d.cover;
+  document.getElementById("total").textContent=time(d.duration);
+
+  lastData=d;
+  lastUpdate=Date.now();
+  draw();
+
+ }catch(e){
+  document.getElementById("song").textContent="Spotify bağlantısı bekleniyor";
+ }
+}
+
+function draw(){
+ if(!lastData)return;
+
+ let p=lastData.progress;
+ if(lastData.playing)p+=Date.now()-lastUpdate;
+
+ p=Math.min(p,lastData.duration);
+
+ document.getElementById("current").textContent=time(p);
+ document.getElementById("progress").style.width=
+  (p/lastData.duration*100)+"%";
+}
+
+setInterval(update,2000);
+setInterval(draw,250);
+update();
+</script>
+
+</body>
+</html>
