@@ -46,6 +46,19 @@ Spotify bağlantısını OBS'nin küçük etkileşim penceresinden değil, norma
 
 6. Kendi kodunuzu ekleyip kaynağı yenileyin.
 
+## Gizlilik ve Hesap Güvenliği
+
+Spotify Widget, kullanıcıların Spotify hesaplarına izinsiz erişmek veya hesaplarını yönetmek amacıyla geliştirilmemiştir.
+
+- Spotify şifrenizi bu projeye yazmazsınız. Giriş ve izin onayı, Spotify'ın kendi resmî giriş sayfasında yapılır.
+- Uygulama yalnızca `user-read-currently-playing` iznini ister. Bu izin, o anda çalan parçanın bilgilerini görüntülemek içindir.
+- Widget; Spotify hesabınızın şifresini, e-posta adresinizi veya hesabınız üzerinde kontrol yetkisini istemez.
+- Spotify erişim ve yenileme belirteçleri, şarkı bilgisini alabilmek için bağlantı servisi tarafından Cloudflare KV'de saklanır ve kullanılır. Bu nedenle teknik olarak bağlantı servisini işleten proje sahibi bu depolama altyapısının yöneticisidir; "hiçbir teknik erişim mümkün değildir" şeklinde bir garanti verilmez.
+- Widget, Spotify hesabınızda şarkı çalma/durdurma, çalma listesi değiştirme veya profil bilgilerini düzenleme işlemleri yapmaz.
+- İstediğiniz zaman Spotify hesap ayarlarınızdan uygulamanın erişimini kaldırabilirsiniz.
+
+**Güvenlik önerisi:** Kişisel bağlantı kodunuzu kimseyle paylaşmayın. Bu kod, sizin Spotify bağlantınıza erişmek için kullanılabilir.
+
 ## Bağlantı Kodları ve Süreklilik
 
 - Yeni sistemde oluşturulan bağlantı kodları KV depolamasında otomatik 30 günlük süreyle silinmez; normal şartlarda kodu 30 gün sonra yenilemeniz gerekmez.
