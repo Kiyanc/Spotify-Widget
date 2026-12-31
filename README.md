@@ -4,6 +4,9 @@ OBS yayınlarında Spotify'da çalan parçayı gösteren, mevsimlere göre gör�
 
 **Canlı widget:** https://kiyanc.github.io/Spotify-Widget/
 
+<img width="748" height="176" alt="image" src="https://github.com/user-attachments/assets/d4906ee7-3cd1-4df4-aa49-3cd8df3b389f" />
+
+
 
 ## Özellikler
 
