@@ -73,6 +73,16 @@ Spotify bağlantısını OBS'nin küçük etkileşim penceresinden değil, norma
 - Spotify erişim belirteçleri widget'ın ön yüzüne verilmez; bağlantı servisi tarafından yönetilir.
 - Yeni bağlantı kayıtları için otomatik 30 günlük KV sona erme süresi kullanılmaz.
 
+## Copyright & Ownership
+
+© 2026 Kiyanc. All rights reserved.
+
+Spotify Widget, Kiyanc tarafından özgün olarak geliştirilmiş bir projedir. Projenin özgün tasarımı, arayüz düzeni, mevsimsel görsel efektleri ve özel geliştirmeleri Kiyanc'a aittir.
+
+Hak sahibinin önceden yazılı izni olmadan projenin kopyalanması, yeniden yayımlanması, değiştirilerek başka bir proje adı altında sunulması veya ticari amaçla dağıtılması için izin verilmemektedir.
+
+Bu bildirim, Spotify veya kullanılan üçüncü taraf hizmetlerin marka ve fikrî mülkiyet haklarını kapsamaz.
+
 ## Kendi Kopyanı Yayınlamak
 
 Bu depo, yukarıdaki Cloudflare bağlantı servisine ve onun GitHub Pages alan adı için ayarlanmış CORS iznine bağlıdır. Depoyu fork edip yalnızca GitHub Pages üzerinden yayınlamak bağımsız bir kopya oluşturmak için yeterli değildir.
