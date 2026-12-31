@@ -4,6 +4,17 @@ OBS yayınlarında Spotify'da çalan parçayı gösteren, mevsimlere göre gör�
 
 **Canlı widget:** https://kiyanc.github.io/Spotify-Widget/
 
+## Widget Önizlemesi
+
+![Spotify Widget kış temalı önizleme](assets/widget-preview.svg)
+
+> Görsel, widget arayüzünü tanıtan temsili bir önizlemedir. OBS'deki canlı görünüm, bağlı Spotify hesabındaki şarkı ve mevcut mevsime göre değişir.
+
+## Proje Müziği
+
+🎵 [Justice – Flower In A Hurricane (feat. Tame Impala, SZA & King Gizzard & The Lizard Wizard)](https://open.spotify.com/track/4HCOHRCSQelz2GPX8iTamO)
+
+
 ## Özellikler
 
 - Şarkı adı, sanatçı ve albüm kapağı
