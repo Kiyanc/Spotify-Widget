@@ -11,7 +11,7 @@ OBS yayınlarında Spotify'da çalan şarkıyı canlı olarak gösteren, mevsiml
 - Hareketli ses görselleştiricisi
 - Mevsime göre otomatik tema ve parçacık efektleri:
   - Kış: kar taneleri
-  - İlkbahar: çiçekler
+  - İlkbahar: kiraz çiçekleri, laleler, papatyalar ve pembe tonlarda bahar efektleri
   - Yaz: güneş ve sahil temalı semboller
   - Sonbahar: dökülen yapraklar
 - Şeffaf arka plan; OBS sahnelerine uygundur
