@@ -1,57 +1,78 @@
 # Spotify Widget
 
-OBS yayınlarında Spotify'da çalan şarkıyı canlı olarak gösteren, mevsimlere göre görünümü değişen şeffaf bir tarayıcı widget'ı.
+OBS yayınlarında Spotify'da çalan parçayı gösteren, mevsimlere göre görünümü değişen şeffaf tarayıcı widget'ı.
 
 **Canlı widget:** https://kiyanc.github.io/Spotify-Widget/
 
 ## Özellikler
 
-- Çalan şarkının adı, sanatçısı ve albüm kapağı
+- Şarkı adı, sanatçı ve albüm kapağı
 - Şarkı ilerleme çubuğu ve süre bilgisi
 - Hareketli ses görselleştiricisi
 - Mevsime göre otomatik tema ve parçacık efektleri:
-  - Kış: kar taneleri
-  - İlkbahar: kiraz çiçekleri, laleler, papatyalar ve pembe tonlarda bahar efektleri
-  - Yaz: güneş ve sahil temalı semboller
-  - Sonbahar: dökülen yapraklar
-- Şeffaf arka plan; OBS sahnelerine uygundur
-- Spotify bağlantısı için OAuth 2.0 Authorization Code with PKCE kullanır
-- Ayrı bir sunucu kurmaya gerek yoktur
+  - **Kış:** kar taneleri
+  - **İlkbahar:** kiraz çiçekleri, laleler ve bahar sembolleri
+  - **Yaz:** güneş ve sahil temalı semboller
+  - **Sonbahar:** dökülen yapraklar
+- Şeffaf arka plan; OBS Browser kaynağıyla uyumlu
+- Spotify hesabını her kullanıcının kendisinin bağladığı OAuth 2.0 + PKCE akışı
+- Spotify verileri yaklaşık **2 saniyede bir** kontrol edilir
 
-## OBS'de Kurulum
+## OBS'ye Kurulum
 
-1. OBS'yi açın ve widget'ı eklemek istediğiniz sahneyi seçin.
-2. Kaynaklar bölümündeki + simgesine tıklayın.
-3. Tarayıcı (Browser) kaynağını seçin ve bir isim verin.
-4. URL alanına şu adresi yapıştırın:  
-   https://kiyanc.github.io/Spotify-Widget/
-5. Genişliği 650, yüksekliği 155 olarak ayarlayın.
-6. Tamam diyerek kaynağı ekleyin.
+1. OBS'yi açın ve widget'ı ekleyeceğiniz sahneyi seçin.
+2. **Kaynaklar** bölümündeki **+** simgesine tıklayın.
+3. **Tarayıcı (Browser)** kaynağını seçin ve yeni kaynak oluşturun.
+4. Aşağıdaki Spotify bağlantı adımlarında alacağınız kişisel kodu URL'ye ekleyin:
 
-## Spotify'a Bağlanma
+   `https://kiyanc.github.io/Spotify-Widget/?code=KENDİ_BAĞLANTI_KODUNUZ`
 
-1. Widget kartına tıklayın.
-2. Açılan Spotify sayfasında hesabınızla giriş yapın.
-3. İstenen izinleri inceleyip onaylayın.
-4. İşlem tamamlandığında widget'a geri dönülür ve çalan şarkı görüntülenir.
+5. **Genişlik:** `650` — **Yükseklik:** `155` olarak ayarlayın.
+6. Kaynağı eklemek için **Tamam**'a tıklayın.
+7. Widget görünmüyorsa Browser kaynağına sağ tıklayıp **Yenile** seçeneğini kullanın.
 
-Bağlantı bilgileri kullandığınız tarayıcının yerel depolama alanında tutulur. OBS'de kullanıyorsanız bağlantıyı OBS Tarayıcı kaynağı içinden yapmanız gerekir. Tarayıcı verilerini temizlerseniz yeniden bağlanmanız gerekebilir.
+## Spotify Hesabını Bağlama
+
+Spotify bağlantısını OBS'nin küçük etkileşim penceresinden değil, normal bir web tarayıcısından tamamlayın.
+
+1. Bu bağlantıyı normal tarayıcıda açın:  
+   https://spotify-widget-auth.kiyancarap1912.workers.dev/login
+2. Spotify hesabınızla giriş yapın.
+3. İstenen **şu anda çalan parçayı görüntüleme** iznini onaylayın.
+4. İşlem sonunda ekranda size özel 12 karakterli bir bağlantı kodu gösterilir.
+5. OBS'deki Browser kaynağının URL'sini şu biçimde düzenleyin:
+
+   `https://kiyanc.github.io/Spotify-Widget/?code=12_KARAKTERLİ_KODUNUZ`
+
+6. `12_KARAKTERLİ_KODUNUZ` bölümünü kendi kodunuzla değiştirin ve kaynağı yenileyin.
+
+Her kullanıcı kendi Spotify hesabını bağlamalı ve kendi kodunu kullanmalıdır. Bağlantı kodu hesabınıza ait özel bir anahtar gibi davranır: **kimseyle paylaşmayın, herkese açık ekran görüntülerinde göstermeyin ve herkese açık bağlantılara eklemeyin.** Kodunuzu yanlışlıkla paylaşırsanız Spotify hesabınızın uygulama erişim izinlerini gözden geçirin.
 
 ## Sorun Giderme
 
-- **Spotify bağlantısı bekleniyor:** Widget kartına tıklayıp Spotify bağlantısını tamamlayın.
-- **Yönlendirme / redirect hatası:** Spotify yetkilendirmesinin https://kiyanc.github.io/Spotify-Widget/ adresine dönmesine izin verildiğinden emin olun.
-- **Şarkı görünmüyor:** Spotify'da bir şarkı çaldığından ve bağlantı izninin verildiğinden emin olun. Widget bilgileri yaklaşık 5 saniyede bir yeniler.
+- **Spotify bağlantısı bekleniyor:** OBS Browser URL'sinde `?code=` bölümünün ve kişisel bağlantı kodunuzun bulunduğunu kontrol edin.
+- **Bağlantı kodu bulunamadı veya süresi doldu:** Spotify bağlantısını yeniden başlatıp yeni kod alın ve OBS URL'sini güncelleyin.
+- **Şu anda müzik çalmıyor:** Spotify'da bir parça başlatın; widget yalnızca o anda çalan parçayı gösterir.
+- **Sunucuya ulaşılamıyor:** İnternet bağlantınızı kontrol edip OBS Browser kaynağını yenileyin.
+- **Şarkı bilgisi gecikmeli geliyor:** Widget verileri yaklaşık 2 saniyede bir kontrol eder. Spotify ve ağ kaynaklı ek gecikmeler olabilir.
 
-## Kendi Sürümünü Yayınlamak
+## Teknik Bilgiler
 
-1. Depoyu GitHub hesabınıza fork edin.
-2. Spotify Developer Dashboard üzerinden kendi uygulamanızı oluşturun.
-3. Uygulamanızın Redirect URI alanına kendi GitHub Pages adresinizi tam olarak ekleyip kaydedin.
-4. index.html dosyasındaki CLIENT_ID değerini kendi Spotify uygulamanızın Client ID değeriyle değiştirin.
-5. Depo ayarlarından Pages bölümünü açıp main dalını ve kök klasörü yayın kaynağı olarak seçin.
+- Ön yüz: HTML, CSS ve JavaScript; GitHub Pages üzerinden yayınlanır.
+- Bağlantı servisi: Cloudflare Worker ve KV depolaması.
+- Yetkilendirme: Spotify OAuth 2.0 Authorization Code with PKCE.
+- İzin kapsamı: `user-read-currently-playing`.
+- Erişim belirteçleri tarayıcıdaki widget'a verilmez; bağlantı servisi tarafından yönetilir.
 
-**Güvenlik:** Bu proje PKCE akışını kullanır; Spotify Client Secret kod içine eklenmemelidir. Client ID gizli değildir. Kendi sürümünüzü yayınlarken Redirect URI adresinin Spotify Developer Dashboard'daki adresle birebir aynı olması gerekir.
+## Kendi Kopyanı Yayınlamak
+
+Bu depo, yukarıdaki Cloudflare bağlantı servisine ve onun GitHub Pages alan adı için ayarlanmış CORS iznine bağlıdır. Depoyu fork edip yalnızca GitHub Pages üzerinden yayınlamak, bağımsız bir kopya oluşturmak için yeterli değildir.
+
+Kendi alan adınızda bağımsız bir sürüm çalıştırmak için kendi Spotify Developer uygulamanızı, HTTPS yönlendirme adresinizi, Cloudflare Worker'ınızı ve KV alanınızı yapılandırmanız; Worker'daki izin verilen kaynak adresini de kendi yayın adresinize göre ayarlamanız gerekir. Spotify yönlendirme adresi, Developer Dashboard'da kayıtlı adresle birebir eşleşmelidir. Client Secret'ı hiçbir zaman herkese açık HTML/JavaScript dosyalarına veya GitHub deposuna koymayın.
+
+Resmî belgeler:
+- [Spotify Authorization Code with PKCE](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow)
+- [Spotify Authorization](https://developer.spotify.com/documentation/web-api/concepts/authorization)
 
 ---
 
