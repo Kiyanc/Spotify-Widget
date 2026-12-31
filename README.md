@@ -15,46 +15,54 @@ OBS yayınlarında Spotify'da çalan parçayı gösteren, mevsimlere göre gör�
   - **Yaz:** güneş ve sahil temalı semboller
   - **Sonbahar:** dökülen yapraklar
 - Şeffaf arka plan; OBS Browser kaynağıyla uyumlu
-- Spotify hesabını her kullanıcının kendisinin bağladığı OAuth 2.0 + PKCE akışı
-- Spotify verileri yaklaşık **2 saniyede bir** kontrol edilir
+- Her kullanıcının kendi Spotify hesabını bağladığı OAuth 2.0 + PKCE akışı
+- Şarkı bilgileri yaklaşık **2 saniyede bir** kontrol edilir
 
 ## OBS'ye Kurulum
 
 1. OBS'yi açın ve widget'ı ekleyeceğiniz sahneyi seçin.
 2. **Kaynaklar** bölümündeki **+** simgesine tıklayın.
 3. **Tarayıcı (Browser)** kaynağını seçin ve yeni kaynak oluşturun.
-4. Aşağıdaki Spotify bağlantı adımlarında alacağınız kişisel kodu URL'ye ekleyin:
+4. Spotify bağlantısını aşağıdaki adımlarla tamamladıktan sonra alacağınız kişisel kodu URL'ye ekleyin:
 
    `https://kiyanc.github.io/Spotify-Widget/?code=KENDİ_BAĞLANTI_KODUNUZ`
 
 5. **Genişlik:** `650` — **Yükseklik:** `155` olarak ayarlayın.
-6. Kaynağı eklemek için **Tamam**'a tıklayın.
+6. **Tamam**'a tıklayın.
 7. Widget görünmüyorsa Browser kaynağına sağ tıklayıp **Yenile** seçeneğini kullanın.
 
 ## Spotify Hesabını Bağlama
 
 Spotify bağlantısını OBS'nin küçük etkileşim penceresinden değil, normal bir web tarayıcısından tamamlayın.
 
-1. Bu bağlantıyı normal tarayıcıda açın:  
+1. Normal tarayıcıda şu adresi açın:  
    https://spotify-widget-auth.kiyancarap1912.workers.dev/login
 2. Spotify hesabınızla giriş yapın.
-3. İstenen **şu anda çalan parçayı görüntüleme** iznini onaylayın.
-4. İşlem sonunda ekranda size özel 12 karakterli bir bağlantı kodu gösterilir.
+3. İstenen şu anda çalan parçayı görüntüleme iznini onaylayın.
+4. İşlem sonunda size özel 12 karakterli bağlantı kodu gösterilir.
 5. OBS'deki Browser kaynağının URL'sini şu biçimde düzenleyin:
 
    `https://kiyanc.github.io/Spotify-Widget/?code=12_KARAKTERLİ_KODUNUZ`
 
-6. `12_KARAKTERLİ_KODUNUZ` bölümünü kendi kodunuzla değiştirin ve kaynağı yenileyin.
+6. Kendi kodunuzu ekleyip kaynağı yenileyin.
 
-Her kullanıcı kendi Spotify hesabını bağlamalı ve kendi kodunu kullanmalıdır. Bağlantı kodu hesabınıza ait özel bir anahtar gibi davranır: **kimseyle paylaşmayın, herkese açık ekran görüntülerinde göstermeyin ve herkese açık bağlantılara eklemeyin.** Kodunuzu yanlışlıkla paylaşırsanız Spotify hesabınızın uygulama erişim izinlerini gözden geçirin.
+## Bağlantı Kodları ve Süreklilik
+
+- Yeni sistemde oluşturulan bağlantı kodları KV depolamasında otomatik 30 günlük süreyle silinmez; normal şartlarda kodu 30 gün sonra yenilemeniz gerekmez.
+- Yeni bir kod oluşturmak, önceki kodu kendiliğinden silmez. Her kod ayrı bir bağlantı olarak saklanır.
+- **Önemli geçiş notu:** Güncellemeden önce oluşturulmuş eski kodlar, ilk oluşturuldukları zamanki 30 günlük sona erme süresini korur. Süresi dolarsa Spotify hesabını yeniden bağlayıp yeni sistemde yeni kod almanız gerekir.
+- Kodun süresiz saklanması Spotify oturumunun sonsuza kadar geçerli olacağı anlamına gelmez. Spotify erişimi iptal ederse, yenileme belirteci geçersizleşirse veya kullanıcı uygulama erişimini kaldırırsa yeniden bağlanmak gerekebilir.
+- Her kullanıcı kendi Spotify hesabını bağlamalı ve kendi kodunu kullanmalıdır.
+- Bağlantı kodu hesabınıza erişim sağlayan özel bir anahtar gibi davranır. **Kimseyle paylaşmayın ve herkese açık ekran görüntülerinde göstermeyin.**
 
 ## Sorun Giderme
 
 - **Spotify bağlantısı bekleniyor:** OBS Browser URL'sinde `?code=` bölümünün ve kişisel bağlantı kodunuzun bulunduğunu kontrol edin.
-- **Bağlantı kodu bulunamadı veya süresi doldu:** Spotify bağlantısını yeniden başlatıp yeni kod alın ve OBS URL'sini güncelleyin.
-- **Şu anda müzik çalmıyor:** Spotify'da bir parça başlatın; widget yalnızca o anda çalan parçayı gösterir.
+- **Bağlantı kodu bulunamadı:** Kodun doğru girildiğini kontrol edin. Eski kodun süresi dolmuş olabilir; bu durumda yeniden bağlanıp yeni kod alın.
+- **Şu anda müzik çalmıyor:** Spotify'da bir parça başlatın.
+- **Spotify oturumu yenilenemedi:** Spotify hesabını yeniden bağlayıp yeni bir kod alın.
 - **Sunucuya ulaşılamıyor:** İnternet bağlantınızı kontrol edip OBS Browser kaynağını yenileyin.
-- **Şarkı bilgisi gecikmeli geliyor:** Widget verileri yaklaşık 2 saniyede bir kontrol eder. Spotify ve ağ kaynaklı ek gecikmeler olabilir.
+- **Şarkı bilgisi gecikmeli geliyor:** Widget verileri yaklaşık 2 saniyede bir kontrol eder; Spotify ve ağ kaynaklı ek gecikmeler olabilir.
 
 ## Teknik Bilgiler
 
@@ -62,13 +70,14 @@ Her kullanıcı kendi Spotify hesabını bağlamalı ve kendi kodunu kullanmalı
 - Bağlantı servisi: Cloudflare Worker ve KV depolaması.
 - Yetkilendirme: Spotify OAuth 2.0 Authorization Code with PKCE.
 - İzin kapsamı: `user-read-currently-playing`.
-- Erişim belirteçleri tarayıcıdaki widget'a verilmez; bağlantı servisi tarafından yönetilir.
+- Spotify erişim belirteçleri widget'ın ön yüzüne verilmez; bağlantı servisi tarafından yönetilir.
+- Yeni bağlantı kayıtları için otomatik 30 günlük KV sona erme süresi kullanılmaz.
 
 ## Kendi Kopyanı Yayınlamak
 
-Bu depo, yukarıdaki Cloudflare bağlantı servisine ve onun GitHub Pages alan adı için ayarlanmış CORS iznine bağlıdır. Depoyu fork edip yalnızca GitHub Pages üzerinden yayınlamak, bağımsız bir kopya oluşturmak için yeterli değildir.
+Bu depo, yukarıdaki Cloudflare bağlantı servisine ve onun GitHub Pages alan adı için ayarlanmış CORS iznine bağlıdır. Depoyu fork edip yalnızca GitHub Pages üzerinden yayınlamak bağımsız bir kopya oluşturmak için yeterli değildir.
 
-Kendi alan adınızda bağımsız bir sürüm çalıştırmak için kendi Spotify Developer uygulamanızı, HTTPS yönlendirme adresinizi, Cloudflare Worker'ınızı ve KV alanınızı yapılandırmanız; Worker'daki izin verilen kaynak adresini de kendi yayın adresinize göre ayarlamanız gerekir. Spotify yönlendirme adresi, Developer Dashboard'da kayıtlı adresle birebir eşleşmelidir. Client Secret'ı hiçbir zaman herkese açık HTML/JavaScript dosyalarına veya GitHub deposuna koymayın.
+Kendi sürümünüzü bağımsız çalıştırmak için kendi Spotify Developer uygulamanızı, HTTPS yönlendirme adresinizi, Cloudflare Worker'ınızı ve KV alanınızı yapılandırmanız; Worker'daki izin verilen kaynak adresini de kendi yayın adresinize göre ayarlamanız gerekir. Spotify yönlendirme adresi, Developer Dashboard'da kayıtlı adresle birebir eşleşmelidir. Client Secret'ı herkese açık HTML/JavaScript dosyalarına veya GitHub deposuna koymayın.
 
 Resmî belgeler:
 - [Spotify Authorization Code with PKCE](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow)
